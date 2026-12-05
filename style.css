@@ -650,6 +650,11 @@ html.no-motion .nav-pill{transition:none}
 }
 
 /* ---- mobile terminal: roomier and readable ---- */
+@media(max-width:860px),(pointer:coarse) and (min-width:861px) and (max-width:1300px){
+  .hero{grid-template-columns:1fr!important}
+  .hero-text{order:1}
+  .term{order:2;grid-column:1}
+}
 @media(max-width:860px){
   .term{width:100%;margin-top:.6rem;border-radius:16px}
   .term-bar{padding:.7rem 1rem}
