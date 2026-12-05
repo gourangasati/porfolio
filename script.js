@@ -430,29 +430,88 @@ $('#copyMail').onclick = e => { navigator.clipboard?.writeText('gourangasati0@gm
 function go(h) { $(h).scrollIntoView({ behavior: 'smooth' }); }
 
 /* ---------- chatbot ---------- */
-const kb = [
-  [/skill|stack|tech|know/, 'Core stack: Python, FastAPI, Django, asyncio; Kafka/Redpanda, Redis, Amazon SQS, PostgreSQL; LangGraph, MCP, Gemini API, Qdrant (RAG); Docker and AWS.'],
-  [/project|built|build|work/, 'Five projects (see the Projects section): Autonomous IT Responder (multi-agent incident resolution), AI Resume Analyzer (Gemini + OCR), an event-driven flash-sale e-commerce backend, Heritage Site Detection (image classifier trained on ~20 Indian monuments with ~1,000 images each) and a Django receipt printing web app.'],
-  [/agent|incident|responder|langgraph/, 'The Autonomous IT Responder triages alerts, investigates via MCP tools, then resolves, escalates or rejects. It has PII redaction, prompt-injection detection, HMAC-signed messages and a hash-chained audit log.'],
-  [/intern|experience|manit/, 'Gourang interned at MANIT Bhopal (Jun–Jul 2025), building an async SQS pipeline for image data and a FastAPI validation layer to filter corrupted inputs.'],
-  [/leetcode|hackerrank|dsa|problems|coding profile/, 'Gourang has solved 350+ problems on LeetCode (leetcode.com/u/gourang_asati04) and has a HackerRank profile (hackerrank.com/profile/gourangasati0) with a Python certificate.'],
-  [/infosys|hackwithinfy|tcs|placement|interview|hiring|selected/, 'Gourang was one of 13 students from his college selected through Infosys HackWithInfy (online assessment, 3-hour offline coding round, then interview). At TCS Prime on-campus he cleared the offline assessment (aptitude plus 2 coding questions) and reached the interview, but was not selected. Details are in the Placements section.'],
-  [/educat|college|cgpa|study|degree|lnct/, 'B.Tech CSE (AIML) at LNCT Bhopal, expected 2027, CGPA 8.11/10. Class XII (CBSE) 83.6%.'],
-  [/hire|job|role|open|available|looking/, 'Yes! Gourang is looking for Software Engineer, Backend and AI Engineer roles. Use the contact form or email gourangasati0@gmail.com.'],
-  [/contact|email|phone|reach|linkedin|github/, 'Email: gourangasati0@gmail.com · GitHub: github.com/gourangasati · LinkedIn: linkedin.com/in/gourangasati'],
-  [/resume|cv/, 'Use the “Resume ↓” button in the top bar to download the PDF.'],
-  [/where|location|live|bhopal/, 'Based in Bhopal, Madhya Pradesh, India.'],
-  [/design|graphic|poster|art|creative/, 'Gourang also does graphic design: an event poster (Bottomless Brunch), a food ad (Special Pizza) and a product poster (Beeswax Wraps). See the Design section.'],
-  [/hi|hello|hey/, 'Hey! Ask me about Gourang\'s skills, projects, experience or how to reach them.']
+/* ---- smarter bot: weighted keyword scoring, follow-ups, action buttons ---- */
+const EMAIL = (($('a[href^="mailto:"]') || {}).href || '').replace('mailto:', '');
+const SEC = { projects: ['Projects', '#projects'], skills: ['Skills', '#skills'], exp: ['Experience', '#experience'], place: ['Placements', '#placements'], design: ['Design', '#design'], certs: ['Certificates', '#certificates'], contact: ['Contact form', '#contact'], about: ['About', '#about'], play: ['Play the game', '#play'] };
+const LINKS = { gh: ['GitHub', 'https://github.com/gourangasati'], li: ['LinkedIn', 'https://linkedin.com/in/gourangasati'], lc: ['LeetCode', 'https://leetcode.com/u/gourang_asati04/'], hr: ['HackerRank', 'https://www.hackerrank.com/profile/gourangasati0'], cv: ['Download resume', 'assets/Gourang_Asati_Resume.pdf'], demo1: ['IT Responder demo', 'https://autonomous-it-responder.onrender.com/'], demo2: ['Resume Analyzer demo', 'https://airesume-47n0.onrender.com/'], code1: ['IT Responder code', 'https://github.com/gourangasati/majorproject'], code2: ['Resume Analyzer code', 'https://github.com/gourangasati/airesume'], code3: ['Heritage code', 'https://github.com/gourangasati/Heritage_site_detection'], code4: ['Receipt app code', 'https://github.com/gourangasati/recipt_printing'] };
+// k: [keyword, weight]. A keyword matches a whole word (or word prefix for 4+ letter words) or a phrase.
+const INTENTS = [
+  { id: 'greet', k: [['hi', 3], ['hello', 3], ['hey', 3], ['hii', 3], ['namaste', 3], ['good morning', 3], ['good evening', 3], ['yo', 2]], a: 'Hey! 👋 I\'m Gourang\'s portfolio bot. Ask me about his projects, skills, internship, placements or how to reach him.', next: ['Projects', 'Skills', 'Is he available?'] },
+  { id: 'thanks', k: [['thanks', 3], ['thank you', 3], ['thx', 3], ['great', 1], ['awesome', 1], ['nice', 1], ['cool', 1]], a: 'You\'re welcome! Anything else you\'d like to know?', next: ['Projects', 'Contact'] },
+  { id: 'bye', k: [['bye', 3], ['goodbye', 3], ['see you', 3], ['later', 1]], a: 'Thanks for stopping by! If you\'d like to talk, the contact form is the quickest way. 🙂', go: ['contact'] },
+  { id: 'who', k: [['who', 2], ['about', 2], ['yourself', 3], ['introduce', 3], ['tell me about', 3], ['gourang', 2], ['summary', 2], ['profile', 1], ['bio', 2]], a: 'Gourang Asati is a B.Tech CSE (AIML) student in Bhopal (graduating 2027) who builds event-driven Python backends and LLM multi-agent systems. He has 2 AI projects deployed with live demos, interned at MANIT Bhopal, solved 350+ LeetCode problems and was selected through Infosys HackWithInfy.', go: ['about', 'projects'], next: ['Skills', 'Projects', 'Placements'] },
+  { id: 'skills', k: [['skill', 3], ['stack', 3], ['tech', 2], ['technology', 3], ['technologies', 3], ['tools', 2], ['language', 2], ['languages', 2], ['know', 1], ['good at', 2], ['expert', 2], ['strength', 2], ['strengths', 2]], a: 'Core stack: **Python**, FastAPI, Django, asyncio · **Kafka/Redpanda**, Redis, Amazon SQS, PostgreSQL · **LangGraph**, MCP, Gemini API, Qdrant (RAG) · Docker and AWS. Also comfortable with SQL, C++ and Java.', go: ['skills'], next: ['Projects', 'DSA profiles', 'Experience'] },
+  { id: 'python', k: [['python', 3], ['fastapi', 3], ['django', 3], ['asyncio', 3]], a: 'Python is his main language. He has used it for FastAPI services (IT Responder, SQS pipeline), a Django receipt-printing app, an image-classification project and a Streamlit app, plus 350+ LeetCode problems.', go: ['projects'], next: ['Projects', 'DSA profiles'] },
+  { id: 'infra', k: [['kafka', 3], ['redpanda', 3], ['redis', 3], ['sqs', 3], ['docker', 3], ['aws', 3], ['postgres', 3], ['postgresql', 3], ['queue', 2], ['backend', 2], ['event driven', 3], ['microservice', 2]], a: 'Backend infrastructure: **Kafka (Redpanda)** and **Redis** in the IT Responder (at-least-once processing, dead-letter queue, circuit breaker), **Amazon SQS + PostgreSQL + Redis locking** in the flash-sale backend, and an **SQS** image pipeline at MANIT. Everything is containerised with Docker.', go: ['projects'], next: ['IT Responder', 'Flash sale', 'Experience'] },
+  { id: 'ai', k: [['ai', 2], ['llm', 3], ['langgraph', 3], ['rag', 3], ['gemini', 3], ['mcp', 3], ['agent', 3], ['agents', 3], ['machine learning', 3], ['ml', 2], ['deep learning', 3], ['genai', 3], ['guardrail', 3], ['guardrails', 3]], a: 'AI work: a **multi-agent incident responder** (LangGraph + MCP tools, with PII redaction, prompt-injection detection and signed messages), an **AI Resume Analyzer** (Gemini + OCR) and an **image classifier** for Indian monuments.', go: ['projects'], next: ['IT Responder', 'Resume analyzer', 'Heritage project'] },
+  { id: 'projects', k: [['project', 3], ['projects', 3], ['built', 2], ['build', 2], ['portfolio', 1], ['made', 1], ['created', 1], ['demo', 2], ['demos', 2], ['github', 1], ['code', 1], ['repo', 2]], a: 'Five projects: **Autonomous IT Responder** (multi-agent incident resolution), **AI Resume Analyzer** (Gemini + OCR), **Flash-Sale E-Commerce Backend** (SQS + Redis + PostgreSQL), **Heritage Site Detection** (image classifier, ~20 monuments × ~1,000 images) and a **Django receipt-printing app**. Two have live demos.', go: ['projects'], links: ['demo1', 'demo2', 'gh'], next: ['IT Responder', 'Resume analyzer', 'Flash sale', 'Heritage project'] },
+  { id: 'responder', k: [['responder', 3], ['incident', 3], ['it responder', 4], ['capstone', 3], ['major project', 3], ['majorproject', 3], ['autonomous', 3], ['alert', 2], ['alerts', 2], ['audit', 2], ['hmac', 3]], a: '**Autonomous IT Responder**: ingests IT/security alerts, triages them, investigates through MCP tools, then resolves, escalates or rejects. Fail-closed guardrails (PII/secret redaction, prompt-injection detection, policy engine, HMAC-signed messages with replay protection, hash-chained audit log), jittered retries, a Redis circuit breaker, checkpointing and a dead-letter queue. Stack: FastAPI, LangGraph, Kafka (Redpanda), Redis, Qdrant, MCP, Docker Compose.', links: ['demo1', 'code1'], next: ['Resume analyzer', 'Flash sale', 'Skills'] },
+  { id: 'analyzer', k: [['analyzer', 3], ['analyser', 3], ['resume analyzer', 4], ['ocr', 3], ['streamlit', 3], ['skill gap', 3], ['match score', 3], ['tesseract', 3]], a: '**AI Resume Analyzer**: parses PDF resumes (Tesseract OCR fallback for scans) and returns a summary, skill gaps, course recommendations and a match score against a job description. It prompts Gemini for structured JSON and is deployed on Render with Docker.', links: ['demo2', 'code2'], next: ['IT Responder', 'Flash sale', 'Skills'] },
+  { id: 'flash', k: [['flash', 3], ['flash sale', 4], ['ecommerce', 3], ['e-commerce', 3], ['checkout', 3], ['overselling', 3], ['race condition', 3], ['locking', 2], ['spike', 2]], a: '**Flash-Sale E-Commerce Backend**: checkout moved onto **SQS + PostgreSQL** to lower API latency and sustain high throughput in load tests, with **Redis locking and caching** to prevent race conditions (overselling) under concurrent requests.', go: ['projects'], next: ['IT Responder', 'Resume analyzer', 'Experience'] },
+  { id: 'heritage', k: [['heritage', 3], ['monument', 3], ['monuments', 3], ['taj mahal', 2], ['image classifier', 3], ['classification', 3], ['computer vision', 3], ['cv model', 2]], a: '**Heritage Site Detection**: an image classifier for Indian monuments, trained on about **20 heritage sites with ~1,000 images each** (Taj Mahal, Qutub Minar, Hawa Mahal, Charminar, Konark Sun Temple and more), with separate train and test folders.', links: ['code3'], go: ['projects'], next: ['Receipt app', 'IT Responder', 'Skills'] },
+  { id: 'receipt', k: [['receipt', 3], ['receipts', 3], ['printing', 2], ['crud', 3], ['billing', 2]], a: '**Receipt Printing Web App** (Django + SQLite): create, read, update and delete receipt items with price × quantity totals, search by item name, a running total and login-protected pages.', links: ['code4'], go: ['projects'], next: ['Heritage project', 'IT Responder', 'Skills'] },
+  { id: 'exp', k: [['intern', 3], ['internship', 3], ['experience', 3], ['manit', 3], ['work experience', 3], ['job experience', 3], ['worked', 2], ['company', 1]], a: 'Gourang was a **Software Engineering Intern at MANIT Bhopal (June–July 2025)**. He built an asynchronous Python data pipeline on **Amazon SQS** to ingest and preprocess large volumes of AI-generated and real images, removed server bottlenecks in high-throughput training, and added **FastAPI** validation that filters corrupted inputs before training.', go: ['exp'], next: ['Projects', 'Skills', 'Education'] },
+  { id: 'edu', k: [['education', 3], ['educational', 3], ['college', 3], ['university', 3], ['cgpa', 3], ['gpa', 3], ['degree', 3], ['btech', 3], ['b.tech', 3], ['study', 2], ['studies', 2], ['graduat', 3], ['lnct', 3], ['marks', 2], ['percentage', 2], ['12th', 2], ['class xii', 3], ['qualification', 3]], a: 'B.Tech CSE (AIML) at **Lakshmi Narain College of Technology (LNCT), Bhopal**, 2023–2027, **CGPA 8.11 / 10**. Class XII (CBSE, Kendriya Vidyalaya Damoh): **83.6%**. Coursework: DSA, DBMS, OS, Computer Networks and Machine Learning.', go: ['exp'], next: ['Experience', 'Placements', 'Skills'] },
+  { id: 'place', k: [['infosys', 3], ['hackwithinfy', 4], ['hwi', 3], ['hack with infy', 4], ['tcs', 3], ['prime', 2], ['placement', 3], ['placements', 3], ['campus', 3], ['selected', 3], ['interview', 3], ['rounds', 2], ['round', 2], ['assessment', 3], ['offer', 2], ['rejected', 2]], a: '**Infosys HackWithInfy: selected** (1 of 13 from his college): an online assessment (DP, graphs, segment trees), a 3-hour offline coding round (he fully solved 2 of 4) and an interview (resume, SQL, string coding). **TCS Prime (on-campus):** cleared the offline assessment (aptitude + 2 coding questions) and reached the interview, but was not selected.', go: ['place'], next: ['DSA profiles', 'Certificates', 'Is he available?'] },
+  { id: 'dsa', k: [['leetcode', 3], ['hackerrank', 3], ['dsa', 3], ['dp', 2], ['algorithm', 3], ['algorithms', 3], ['problems', 2], ['competitive', 3], ['coding profile', 3], ['coding profiles', 3], ['rating', 2], ['solved', 3], ['data structures', 3]], a: 'He has solved **350+ problems on LeetCode** and has a HackerRank profile with a Python (Basic) certificate. Topics he practised for HackWithInfy: DP, graphs, segment trees and prefix sums.', links: ['lc', 'hr'], go: ['place'], next: ['Placements', 'Certificates', 'Skills'] },
+  { id: 'certs', k: [['certificate', 3], ['certificates', 3], ['certification', 3], ['certifications', 3], ['course', 2], ['courses', 2], ['nptel', 3], ['cisco', 3], ['udemy', 3], ['learning', 2]], a: 'He has about **12 certificates**, including NPTEL DSA with Python, Cisco (Cybersecurity Essentials and Intro to Cybersecurity), Python Essentials 2, English for IT, HackerRank Python (Basic) and a Udemy DSA with Python course. Click any one in the Certificates section to view it.', go: ['certs'], next: ['DSA profiles', 'Education'] },
+  { id: 'hire', k: [['hire', 3], ['hiring', 3], ['available', 3], ['availability', 3], ['job', 2], ['jobs', 2], ['opening', 2], ['role', 2], ['roles', 2], ['open to', 3], ['looking for', 3], ['recruit', 3], ['recruiter', 3], ['fresher', 3], ['join', 2], ['notice period', 3], ['relocate', 3], ['salary', 2], ['ctc', 2], ['full time', 3], ['internship opportunity', 3]], a: 'Yes. Gourang is open to **Software Engineer, Backend and AI Engineer** roles (graduating 2027). For anything specific, like timing, location or compensation, please message him directly.', go: ['contact'], links: ['cv', 'li'], next: ['Resume', 'Contact', 'Projects'] },
+  { id: 'resume', k: [['resume', 3], ['cv', 3], ['curriculum', 3], ['download', 2], ['pdf', 2]], a: 'You can download his resume right here, or from the Resume button in the bottom bar.', links: ['cv'], next: ['Projects', 'Contact'] },
+  { id: 'contact', k: [['contact', 3], ['email', 3], ['mail', 2], ['reach', 3], ['message', 2], ['talk', 2], ['connect', 2], ['phone', 2], ['call', 2], ['linkedin', 3], ['social', 2], ['get in touch', 3], ['whatsapp', 2]], a: 'Best ways to reach him: the **contact form** on this page (it goes straight to his inbox, max 2 messages a day) or his email' + (EMAIL ? ' (' + EMAIL + ')' : '') + '. He\'s also on LinkedIn and GitHub.', go: ['contact'], links: ['li', 'gh'], next: ['Resume', 'Is he available?'] },
+  { id: 'where', k: [['where', 2], ['location', 3], ['city', 3], ['based', 3], ['live', 2], ['bhopal', 3], ['india', 2], ['from', 1]], a: 'Based in **Bhopal, Madhya Pradesh, India**.', next: ['Is he available?', 'Contact'] },
+  { id: 'design', k: [['design', 3], ['graphic', 3], ['poster', 3], ['posters', 3], ['creative', 2], ['art', 1], ['canva', 2], ['photoshop', 2], ['figma', 2]], a: 'Beyond code he designs posters and visuals: **Bottomless Brunch** (event poster), **Special Pizza** (food ad) and **Beeswax Wraps** (product infographic). Click a poster in the Design section to zoom in.', go: ['design'], next: ['Projects', 'Skills'] },
+  { id: 'site', k: [['website', 3], ['site', 2], ['this site', 3], ['how was this', 3], ['made with', 3], ['framework', 2], ['react', 2], ['vanilla', 3], ['theme', 2], ['dark mode', 3]], a: 'This site is hand-built with plain **HTML, CSS and JavaScript** (no framework): animated hero, terminal, bottom dock navigation, Ctrl+K command palette, light/dark theme and this bot. Try pressing **Ctrl+K**, typing in the hero terminal, or the Konami code.', go: ['play'], next: ['Skills', 'Projects'] },
+  { id: 'fun', k: [['fun', 2], ['game', 3], ['play', 2], ['easter egg', 3], ['joke', 3], ['konami', 3], ['hobby', 3], ['hobbies', 3], ['interests', 3], ['bored', 2]], a: 'There\'s a small game in the Play section (catch the packets, dodge the bugs), a hidden glitch easter egg, and a hero terminal that takes commands like `help`. Outside code he enjoys graphic design.', go: ['play'], next: ['Design', 'Projects'] },
+  { id: 'help', k: [['help', 3], ['what can you do', 4], ['options', 2], ['menu', 2], ['commands', 2], ['ask', 1]], a: 'I can tell you about his **projects, skills, internship, education, placements (Infosys / TCS), coding profiles, certificates, design work** and how to **contact** him. Try one of the buttons below.', next: ['Projects', 'Skills', 'Experience', 'Placements', 'Contact'] },
+  { id: 'bot', k: [['are you a bot', 4], ['are you ai', 4], ['are you real', 4], ['your name', 3], ['who are you', 4], ['chatgpt', 3], ['claude', 3]], a: 'I\'m a small rule-based assistant built into this portfolio, not a live AI model. I only know what\'s on this site, so for anything else please contact Gourang directly.', go: ['contact'], next: ['Help', 'Contact'] }
 ];
-const box = $('#chat'), log = $('#chatLog');
-function chat(show) { box.classList.toggle('hidden', !show); if (show && !log.children.length) say('bot', 'Hi! I know Gourang\'s resume inside out. Ask me anything.'); if (show) $('#chatInput').focus(); }
-function say(who, t) { const d = document.createElement('div'); d.className = 'msg ' + who; d.textContent = t; log.append(d); log.scrollTop = log.scrollHeight; }
-function ask(q) { say('me', q); setTimeout(() => say('bot', (kb.find(k => k[0].test(q.toLowerCase())) || [0, 'I only know what\'s on the resume. Try asking about skills, projects, experience, education or contact.'])[1]), 450); }
+const CHIPS = { 'Projects': 'projects', 'Skills': 'skills', 'Experience': 'internship experience', 'Education': 'education', 'Placements': 'placements infosys tcs', 'Contact': 'contact', 'Resume': 'resume', 'Help': 'help', 'Is he available?': 'available to hire', 'DSA profiles': 'leetcode hackerrank', 'IT Responder': 'responder', 'Resume analyzer': 'resume analyzer', 'Flash sale': 'flash sale', 'Heritage project': 'heritage', 'Receipt app': 'receipt', 'Certificates': 'certificates' };
+const stem = w => w.replace(/(ing|ed|es|s)$/, '');
+function match(q) {
+  const text = ' ' + q.toLowerCase().replace(/[^a-z0-9+#.\s-]/g, ' ').replace(/\s+/g, ' ').trim() + ' ', words = text.trim().split(' ');
+  let best = null, top = 0;
+  for (const it of INTENTS) {
+    let s = 0;
+    for (const [kw, w] of it.k) {
+      if (kw.includes(' ') || kw.length <= 2) { if (text.includes(' ' + kw + ' ')) s += w * (kw.includes(' ') ? 1.5 : 1); }
+      else if (words.some(x => x === kw || (kw.length >= 4 && x.length >= 4 && (stem(x) === stem(kw) || x.startsWith(kw) || (kw.startsWith(x) && x.length >= 5))))) s += w;
+    }
+    if (s > top) { top = s; best = it; }
+  }
+  return top >= 2 ? best : null;
+}
+const box = $('#chat'), log = $('#chatLog'), quick = $('#chatQuick');
+const md = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>');
+let lastId = null, busyBot = false;
+function chat(show) { box.classList.toggle('hidden', !show); if (show && !log.children.length) { say('bot', 'Hi! I\'m Gourang\'s portfolio bot. Ask me about his projects, skills, internship or placements, or tap a button below.'); setChips(['Projects', 'Skills', 'Experience', 'Placements', 'Is he available?']); } if (show) $('#chatInput').focus(); }
+function say(who, t, extra) {
+  const d = document.createElement('div'); d.className = 'msg ' + who;
+  if (who === 'bot') d.innerHTML = md(t); else d.textContent = t;
+  if (extra && extra.length) { const row = document.createElement('div'); row.className = 'msg-actions'; extra.forEach(e => row.append(e)); d.append(row); }
+  log.append(d); log.scrollTop = log.scrollHeight; return d;
+}
+function setChips(list) { quick.innerHTML = ''; list.slice(0, 5).forEach(q => { const b = document.createElement('button'); b.type = 'button'; b.textContent = q; b.onclick = () => { chat(true); ask(q, CHIPS[q]); }; quick.append(b); }); }
+function actionBtn(label, fn, href) { const a = document.createElement(href ? 'a' : 'button'); a.className = 'act'; a.textContent = label + (href ? ' ↗' : ' →'); if (href) { a.href = href; a.target = '_blank'; a.rel = 'noopener'; } else { a.type = 'button'; a.onclick = fn; } return a; }
+function ask(q, forced) {
+  if (busyBot) return; say('me', q); busyBot = true;
+  const typing = document.createElement('div'); typing.className = 'msg bot typing'; typing.innerHTML = '<i></i><i></i><i></i>'; log.append(typing); log.scrollTop = log.scrollHeight;
+  const hit = match(forced || q) || (lastId && /^(more|tell me more|and|what else|how|why|details?)\??$/i.test(q.trim()) ? INTENTS.find(i => i.id === lastId) : null);
+  setTimeout(() => {
+    typing.remove(); busyBot = false;
+    if (!hit) {
+      say('bot', 'I\'m not sure about that one. I only know what\'s on this portfolio. Try asking about his **projects, skills, internship, education or placements**, or use the contact form to ask Gourang directly.', [actionBtn('Open contact form', () => { go('#contact'); })]);
+      setChips(['Projects', 'Skills', 'Placements', 'Contact', 'Help']); return;
+    }
+    lastId = hit.id; const acts = [];
+    (hit.go || []).forEach(k => { const [l, h] = SEC[k]; acts.push(actionBtn(l, () => { if (k === 'projects') { const b = $('#showAll'); if (b && b.getAttribute('aria-expanded') === 'false' && /heritage|receipt/.test(hit.id)) b.click(); } go(h); if (innerWidth < 700) chat(false); })); });
+    (hit.links || []).forEach(k => { const [l, u] = LINKS[k]; acts.push(actionBtn(l, null, u)); });
+    say('bot', hit.a, acts); setChips(hit.next || ['Projects', 'Skills', 'Contact']);
+  }, 450 + Math.min(hit ? hit.a.length * 2 : 0, 700));
+}
 $('#chatToggle').onclick = () => chat(box.classList.contains('hidden'));
 $('#chatClose').onclick = () => chat(false);
-$('#chatForm').onsubmit = e => { e.preventDefault(); const i = $('#chatInput'); if (i.value.trim()) ask(i.value.trim()); i.value = ''; };
-['Skills', 'Projects', 'Experience', 'Hire?'].forEach(q => { const b = document.createElement('button'); b.textContent = q; b.onclick = () => { chat(true); ask(q); }; $('#chatQuick').append(b); });
+$('#chatForm').onsubmit = e => { e.preventDefault(); const i = $('#chatInput'); if (i.value.trim()) ask(i.value.trim().slice(0, 200)); i.value = ''; };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !box.classList.contains('hidden') && $('#palette').classList.contains('hidden')) chat(false); });
 
 /* ---------- mini game: catch packets ---------- */
 const g = $('#game'), gc = g.getContext('2d'); let run_ = false, items = [], px = 320, score = 0, best = +localStorage.getItem('best') || 0, frame = 0;
@@ -588,5 +647,56 @@ function confetti() {
   };
   btn.onclick = () => { open = !open; paint(); if (!open) $('#projects').scrollIntoView({ block: 'start' }); };
   paint();
+})();
+
+/* ---------- command palette (Ctrl/Cmd + K) ---------- */
+(() => {
+  const pal = $('#palette'), inp = $('#palInput'), list = $('#palList'), btn = $('#palBtn'); if (!pal) return;
+  const mailHref = () => ($('a[href^="mailto:"]') || {}).href || '', mailAddr = () => mailHref().replace('mailto:', '');
+  const isMac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent); $('#palHint').textContent = isMac ? '⌘ K' : 'Ctrl K';
+  const link = u => () => window.open(u, '_blank', 'noopener');
+  const jump = id => () => go(id);
+  const items = [
+    ['Go to', 'About', '#about', 'me bio education', jump('#about')], ['Go to', 'Skills', '#skills', 'stack tools tech', jump('#skills')],
+    ['Go to', 'Experience', '#experience', 'internship manit work', jump('#experience')], ['Go to', 'Projects', '#projects', 'work built', jump('#projects')],
+    ['Go to', 'Design', '#design', 'graphic posters', jump('#design')], ['Go to', 'Placements', '#placements', 'infosys tcs interview hackwithinfy', jump('#placements')],
+    ['Go to', 'Certificates', '#certificates', 'courses learning', jump('#certificates')], ['Go to', 'Play', '#play', 'game fun break', jump('#play')],
+    ['Go to', 'Contact', '#contact', 'message email hire', jump('#contact')],
+    ['Action', 'Show all projects', '', 'more expand', () => { const b = $('#showAll'); if (b && b.getAttribute('aria-expanded') === 'false') b.click(); go('#projects'); }],
+    ['Action', 'Toggle light / dark theme', '', 'mode dark light', () => toggleTheme()],
+    ['Action', 'Open resume (PDF)', '', 'cv download', () => window.open('assets/Gourang_Asati_Resume.pdf', '_blank')],
+    ['Action', 'Copy email address', '', 'mail', () => { navigator.clipboard && navigator.clipboard.writeText(mailAddr()); const c = $('#copyMail'); if (c) { c.textContent = 'Copied ✓'; setTimeout(() => c.textContent = 'Copy email', 1600); } }],
+    ['Action', 'Send me an email', '', 'mailto contact', () => { location.href = mailHref(); }],
+    ['Action', 'Ask the chatbot', '', 'help questions', () => { const t = $('#chatToggle'); if (t && $('#chat').classList.contains('hidden')) t.click(); }],
+    ['Link', 'GitHub', 'gourangasati', 'code repos', link('https://github.com/gourangasati')],
+    ['Link', 'LinkedIn', 'gourangasati', 'profile', link('https://linkedin.com/in/gourangasati')],
+    ['Link', 'LeetCode', '350+ solved', 'dsa problems', link('https://leetcode.com/u/gourang_asati04/')],
+    ['Link', 'HackerRank', 'gourangasati0', 'python badge', link('https://www.hackerrank.com/profile/gourangasati0')]
+  ];
+  let shown = [], sel = 0, last = null;
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  function render() {
+    const q = inp.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    shown = items.filter(it => q.every(w => (it[0] + ' ' + it[1] + ' ' + it[2] + ' ' + it[3]).toLowerCase().includes(w)));
+    sel = Math.min(sel, Math.max(shown.length - 1, 0));
+    list.innerHTML = shown.length ? shown.map((it, i) => `<li role="option" data-i="${i}" class="${i === sel ? 'sel' : ''}"><span><em class="mono">${it[0]}</em> ${esc(it[1])}</span><small>${esc(it[2])}</small></li>`).join('') : '<li class="none">No results. Try “projects”, “resume” or “theme”.</li>';
+    const s = $('.sel', list); if (s) s.scrollIntoView({ block: 'nearest' });
+  }
+  function openPal() { if (!pal.classList.contains('hidden')) return; last = document.activeElement; pal.classList.remove('hidden'); inp.value = ''; sel = 0; render(); inp.focus(); }
+  function closePal() { pal.classList.add('hidden'); if (last && last.focus) last.focus(); }
+  function run(i) { const it = shown[i]; if (!it) return; closePal(); setTimeout(it[4], 60); }
+  addEventListener('keydown', e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); pal.classList.contains('hidden') ? openPal() : closePal(); return; }
+    if (pal.classList.contains('hidden')) return;
+    if (e.key === 'Escape') { e.preventDefault(); closePal(); }
+    else if (e.key === 'ArrowDown') { e.preventDefault(); sel = (sel + 1) % Math.max(shown.length, 1); render(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); sel = (sel - 1 + shown.length) % Math.max(shown.length, 1); render(); }
+    else if (e.key === 'Enter') { e.preventDefault(); run(sel); }
+  });
+  inp.addEventListener('input', () => { sel = 0; render(); });
+  list.addEventListener('click', e => { const li = e.target.closest('li[data-i]'); if (li) run(+li.dataset.i); });
+  list.addEventListener('mousemove', e => { const li = e.target.closest('li[data-i]'); if (li && +li.dataset.i !== sel) { sel = +li.dataset.i; $$('li', list).forEach((x, i) => x.classList.toggle('sel', i === sel)); } });
+  pal.addEventListener('mousedown', e => { if (e.target === pal) closePal(); });
+  btn.addEventListener('click', openPal);
 })();
 })();

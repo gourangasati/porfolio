@@ -25,6 +25,7 @@
     <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#design">Design</a><a href="#placements">Placements</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
   </nav>
   <div class="nav-actions">
+    <button id="palBtn" class="icon-btn pal-btn" type="button" title="Search and commands (Ctrl+K)" aria-label="Open command palette"><span aria-hidden="true">⌕</span><kbd class="mono" id="palHint">Ctrl K</kbd></button>
     <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme"><svg class="sunmoon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><mask id="smMask"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="24" cy="0" r="6" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#smMask)"/><g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></button>
     <a class="btn small magnetic" href="assets/Gourang_Asati_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
   </div>
@@ -52,7 +53,6 @@
     <div class="term-body mono" id="termBody"></div>
     <form class="term-in mono" id="termForm"><span>$</span><input id="termInput" placeholder="try: help" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form>
   </div>
-  <button id="replay" class="replay mono" title="Replay the intro animation">↻ Replay intro</button>
   <a href="#about" class="scroll-hint mono">scroll ↓</a>
 </section>
 
@@ -327,12 +327,21 @@ def reverse_words(s):
 </div>
 
 <!-- Chatbot -->
-<button id="chatToggle" class="chat-toggle" aria-label="Ask about me">💬</button>
+<button id="chatToggle" class="chat-toggle" aria-label="Ask about me" title="Ask me anything"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v2.6"/><circle cx="12" cy="2.6" r="1" fill="currentColor" stroke="none"/><rect x="4" y="5.6" width="16" height="12.4" rx="4.2"/><circle cx="9" cy="11.6" r="1.35" fill="currentColor" stroke="none"/><circle cx="15" cy="11.6" r="1.35" fill="currentColor" stroke="none"/><path d="M9.4 14.8c.8.6 1.6.9 2.6.9s1.8-.3 2.6-.9"/><path d="M2.4 10.6v2.8M21.6 10.6v2.8M9 18v2.4h6V18"/></svg></button>
 <div id="chat" class="chat hidden glass">
   <div class="chat-head"><b>Ask Gourang's bot</b><button id="chatClose" class="icon-btn">✕</button></div>
   <div id="chatLog" class="chat-log"></div>
   <div class="chat-quick" id="chatQuick"></div>
   <form id="chatForm"><input id="chatInput" placeholder="Ask about skills, projects…" autocomplete="off"><button>→</button></form>
+</div>
+
+<!-- Command palette (Ctrl/Cmd + K) -->
+<div id="palette" class="palette hidden" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal-box glass">
+    <input id="palInput" placeholder="Jump to a section or run a command…" autocomplete="off" spellcheck="false" aria-label="Search commands">
+    <ul id="palList" role="listbox"></ul>
+    <p class="pal-foot mono"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></p>
+  </div>
 </div>
 
 <script src="assets/logos.js"></script>
