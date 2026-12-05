@@ -609,3 +609,13 @@ html.no-motion .nav-pill{transition:none}
 @media(min-width:1500px){html{font-size:112.5%}.section{max-width:1380px}.hero{padding-left:5vw;padding-right:5vw}.hero h1{font-size:clamp(3.4rem,5vw,5.4rem)}}
 @media(min-width:1800px){html{font-size:125%}.section{max-width:1560px}}
 @media(min-width:2300px){html{font-size:150%}.section{max-width:1900px}}
+
+/* ---- mobile: remove the extra gap around the hero ---- */
+@media(max-width:860px){
+  .hero{min-height:auto;align-content:start;align-items:start;gap:1.4rem;padding-top:5rem;padding-bottom:2.5rem}
+  .hero h1{margin-bottom:.3rem}
+  .eyebrow{margin-bottom:.6rem}
+  .lead{margin:.6rem 0 1.2rem}
+  .socials{margin-top:1.2rem}
+  .replay{position:static;justify-self:start}
+}
