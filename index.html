@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gourang Asati — Backend & AI Engineer</title>
+<meta name="description" content="Portfolio of Gourang Asati: backend and AI engineer building event-driven Python services and LLM multi-agent systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="boot" aria-live="polite" aria-label="Loading portfolio">
+  <div class="ld-logo mono">&lt;GA<span>/</span>&gt;</div>
+  <div class="ld-bar"><b id="ldBar"></b></div>
+</div>
+<div class="aurora"><i></i><i></i><i></i></div>
+<canvas id="dots"></canvas>
+<canvas id="bg"></canvas>
+<div class="cursor-dot"></div><div class="cursor-ring"></div>
+
+<header class="nav">
+  <a href="#home" class="logo">&lt;GA<span>/</span>&gt;</a>
+  <nav>
+    <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#design">Design</a><a href="#placements">Placements</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeBtn" class="icon-btn" title="Toggle theme" aria-label="Toggle theme"><svg class="sunmoon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><mask id="smMask"><rect width="24" height="24" fill="#fff"/><circle class="cut" cx="24" cy="0" r="6" fill="#000"/></mask><circle class="core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#smMask)"/><g class="rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></g></svg></button>
+    <a class="btn small magnetic" href="assets/Gourang_Asati_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+  </div>
+</header>
+
+<main>
+<section id="home" class="hero" data-deco="hero">
+  <div class="hero-text">
+    <p class="mono eyebrow rise" style="--d:0s"><span class="pulse"></span> Open to Software / Backend / AI Engineer roles</p>
+    <h1><span class="mask"><span style="--d:.05s">Hi, I'm</span></span><span class="mask"><span class="grad glitch" style="--d:.2s">Gourang Asati</span></span></h1>
+    <h2 class="typed rise" style="--d:.55s"><span id="typed"></span><span class="caret">|</span></h2>
+    <p class="lead rise" style="--d:.7s">I build event-driven Python services and LLM-powered multi-agent systems, with Kafka, Redis, FastAPI and Docker, that stay up when things go wrong.</p>
+    <div class="cta rise" style="--d:.85s">
+      <a href="#projects" class="btn magnetic">View Projects</a>
+      <a href="assets/Gourang_Asati_Resume.pdf" target="_blank" rel="noopener" class="btn ghost magnetic">Download Resume ↓</a>
+    </div>
+    <div class="socials rise" style="--d:1s">
+      <a data-logo="github" href="https://github.com/gourangasati" target="_blank" rel="noopener">GitHub</a>
+      <a data-logo="linkedin" href="https://linkedin.com/in/gourangasati" target="_blank" rel="noopener">LinkedIn</a>
+      <a data-logo="gmail" href="mailto:gourangasati0@gmail.com">Email</a>
+    </div>
+  </div>
+  <div class="term glass tilt rise" id="term" style="--d:.5s">
+    <div class="term-bar"><i></i><i></i><i></i><span class="mono">gourang@portfolio ~ zsh</span></div>
+    <div class="term-body mono" id="termBody"></div>
+    <form class="term-in mono" id="termForm"><span>$</span><input id="termInput" placeholder="try: help" autocomplete="off" spellcheck="false" aria-label="Terminal command"></form>
+  </div>
+  <button id="replay" class="replay mono" title="Replay the intro animation">↻ Replay intro</button>
+  <a href="#about" class="scroll-hint mono">scroll ↓</a>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track mono"></div></div>
+
+<section id="about" class="section">
+  <p class="mono tag reveal">about</p>
+  <h2 class="reveal">Backend thinking, <span class="grad">AI</span> ambition.</h2>
+  <div class="about-wrap">
+  <div class="about-photo reveal" id="aboutPhoto">
+    <div class="blob"></div><div class="blob b2"></div>
+    <img src="assets/gourang-cutout.png" alt="Portrait of Gourang Asati" width="633" height="1246">
+    <span class="chip c1 mono">FastAPI</span><span class="chip c2 mono">LangGraph</span><span class="chip c3 mono">Kafka</span><span class="chip c4 mono">Design 🎨</span>
+    <div class="bubble mono" id="bubble"></div>
+    <span class="hint mono">hover &amp; click me</span>
+  </div>
+  <div class="about-right">
+  <div class="about-grid">
+    <div class="glass reveal">
+      <p>I'm a B.Tech CSE (AIML) student at Lakshmi Narain College of Technology, Bhopal, graduating in 2027. I like systems that are boring in production: retries, timeouts, circuit breakers, audit logs and tests that cover the ugly paths.</p>
+      <p>Outside code, I design posters and visuals (see the Design section). I've shipped two AI projects to production with public live demos, interned at MANIT Bhopal building a high-throughput image pipeline on Amazon SQS, and built multi-agent systems with fail-closed security guardrails.</p>
+      <div class="facts mono">
+        <span>📍 Bhopal, India</span><span>🎓 CSE-AIML '27</span><span>💬 Python · SQL · C++ · Java</span><span>🎨 Graphic design</span>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat glass reveal"><b data-count="8.11" data-dec="2">0</b><small>CGPA / 10</small></div>
+      <div class="stat glass reveal"><b data-count="5">0</b><small>projects</small></div>
+      <div class="stat glass reveal"><b data-count="2">0</b><small>live AI demos</small></div>
+      <div class="stat glass reveal"><b data-count="83.6" data-dec="1" data-suffix="%">0</b><small>Class XII (CBSE)</small></div>
+    </div>
+    <div class="code-profiles">
+      <a class="glass reveal cp" href="https://leetcode.com/u/gourang_asati04/" target="_blank" rel="noopener"><span class="cp-ico lc mono">LC</span><span><b>LeetCode</b><small class="mono">350+ problems solved</small></span><i>↗</i></a>
+      <a class="glass reveal cp" data-hr href="https://www.hackerrank.com/profile/gourangasati0" target="_blank" rel="noopener"><span class="cp-ico hr" data-logo="hackerrank"></span><span><b>HackerRank</b><small class="mono">Python badge &amp; certificate</small></span><i>↗</i></a>
+    </div>
+  </div>
+  </div>
+  </div>
+</section>
+
+<section id="skills" class="section" data-deco="skills">
+  <p class="mono tag reveal">skills</p>
+  <h2 class="reveal">The <span class="grad">toolbox</span></h2>
+  <p class="lead reveal">Hover a card to light it up. Below, see how the pieces fit together in a real system.</p>
+  <div class="bento" id="bento"></div>
+
+  <h3 class="sub-h reveal">How my stack fits together</h3>
+  <div class="pipe reveal" id="pipe"></div>
+  <p class="pipe-cap mono reveal" id="pipeCap">↑ Hover a layer to see what I use it for.</p>
+</section>
+
+<section id="experience" class="section">
+  <p class="mono tag reveal">experience</p>
+  <h2 class="reveal">Where I've <span class="grad">built</span></h2>
+  <div class="vt" id="vt">
+    <div class="vt-line"><i class="vt-fill" id="vtFill"></i><b class="vt-head" id="vtHead"></b></div>
+
+    <div class="vt-item reveal">
+      <span class="vt-dot"></span>
+      <p class="vt-date mono">April 2023</p>
+      <div class="vt-body"><h3>Higher Secondary (CBSE)</h3><p>Kendriya Vidyalaya, Damoh, M.P. · <b>83.6%</b></p></div>
+    </div>
+
+    <div class="vt-item reveal">
+      <span class="vt-dot"></span>
+      <p class="vt-date mono">2023 → 2027</p>
+      <div class="vt-body"><h3>B.Tech CSE (AIML)</h3><p>Lakshmi Narain College of Technology, Bhopal · CGPA <b>8.11 / 10</b><br>DSA, DBMS, Operating Systems, Computer Networks, Machine Learning</p></div>
+    </div>
+
+    <div class="vt-item reveal">
+      <span class="vt-dot"></span>
+      <p class="vt-date mono">June – July 2025</p>
+      <div class="glass exp reveal tilt">
+        <div class="exp-head"><div><h3>Software Engineering Intern</h3><p class="mono">MANIT Bhopal, M.P.</p></div><span class="mono pill">June 2025 – July 2025</span></div>
+        <ul>
+          <li>Built an asynchronous Python data pipeline on <b>Amazon SQS</b> to ingest and preprocess large volumes of AI-generated and real images for deep learning training.</li>
+          <li>Removed server bottlenecks in high-throughput training runs by optimizing image loading and transformation through distributed queuing.</li>
+          <li>Added automated validation with <b>FastAPI</b> that filters corrupted inputs before training, protecting data integrity for the image classifier.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="vt-item reveal">
+      <span class="vt-dot"></span>
+      <p class="vt-date mono">Shipped</p>
+      <div class="vt-body"><h3>Two AI projects in production</h3><p>Deployed on Render with public live demos, containerized with Docker, with pytest suites, end-to-end verification scripts, health and readiness endpoints and structured logging.</p></div>
+    </div>
+
+    <div class="vt-item reveal">
+      <span class="vt-dot"></span>
+      <p class="vt-date mono">2027</p>
+      <div class="vt-body"><h3>Graduation (expected)</h3><p>Open to Software Engineer, Backend and AI Engineer roles.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section" data-deco="projects">
+  <p class="mono tag reveal">projects</p>
+  <h2 class="reveal">Things I've <span class="grad">shipped</span></h2>
+  <div class="projects" id="projectsGrid">
+    <article class="project glass reveal" data-flow="agents">
+      <div class="p-top"><h3>Autonomous IT Responder</h3><span class="pill mono">Capstone · Multi-agent</span></div>
+      <p class="sub">Event-driven multi-agent incident resolution</p>
+      <div class="device" tabindex="0" role="button" aria-label="Run Autonomous IT Responder demo preview">
+        <div class="dev-bar"><i></i><i></i><i></i><span class="url mono">localhost:8000/incidents</span><b class="led" title="status"></b></div>
+        <div class="dev-screen"><img class="shot" src="assets/demos/it-responder.jpg" data-still="assets/demos/it-responder.jpg" data-gif="assets/demos/it-responder.gif" alt="Demo preview of Autonomous IT Responder" loading="lazy" width="640" height="360"><span class="runtag mono">▶ hover to run</span></div>
+        <figcaption class="mono">AI-generated illustrative preview</figcaption>
+      </div>
+      <dl class="pr"><dt class="mono">Problem</dt><dd>IT and security alerts are noisy, and automating them with LLMs is risky without guardrails, retries and an audit trail.</dd><dt class="mono">My role</dt><dd>Designed and built the whole system solo: architecture, agents, guardrails, resilience and tests.</dd></dl>
+      <ul><li>Ingests alerts, triages, investigates through MCP tools, then <b>resolves, escalates or rejects</b>; malformed events go to a dead-letter queue with at-least-once processing.</li><li>Fail-closed guardrails: PII/secret redaction, prompt-injection detection, policy engine, HMAC-SHA256 signed messages with replay protection, hash-chained audit log.</li><li>Jittered retries, timeouts, Redis circuit breaker and checkpointing so crashed tickets resume; log compression cuts LLM token use.</li></ul>
+      <div class="tags mono"><span>Python</span><span>FastAPI</span><span>LangGraph</span><span>Kafka (Redpanda)</span><span>Redis</span><span>Qdrant</span><span>MCP</span><span>Docker Compose</span></div>
+      <div class="links"><a href="https://autonomous-it-responder.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/gourangasati/majorproject" target="_blank" rel="noopener">Code on GitHub ↗</a><a href="#contact">Ask for a walkthrough ↗</a></div>
+    </article>
+    <article class="project glass reveal" data-flow="resume">
+      <div class="p-top"><h3>AI Resume Analyzer</h3><span class="pill mono">LLM app · Deployed</span></div>
+      <p class="sub">Skill-gap analysis and job-description match score</p>
+      <div class="device" tabindex="0" role="button" aria-label="Run AI Resume Analyzer demo preview">
+        <div class="dev-bar"><i></i><i></i><i></i><span class="url mono">resume-analyzer.app</span><b class="led" title="status"></b></div>
+        <div class="dev-screen"><img class="shot" src="assets/demos/resume-analyzer.jpg" data-still="assets/demos/resume-analyzer.jpg" data-gif="assets/demos/resume-analyzer.gif" alt="Demo preview of AI Resume Analyzer" loading="lazy" width="640" height="360"><span class="runtag mono">▶ hover to run</span></div>
+        <figcaption class="mono">AI-generated illustrative preview</figcaption>
+      </div>
+      <dl class="pr"><dt class="mono">Problem</dt><dd>Job seekers can't easily see how well a resume fits a role or which skills to learn next.</dd><dt class="mono">My role</dt><dd>Built and deployed the full app: PDF/OCR parsing, prompt design, structured output, UI and Docker packaging.</dd></dl>
+      <ul><li>Parses PDF resumes (Tesseract OCR fallback for scans) and returns a summary, skill gaps, course recommendations and a match score in percent.</li><li>Prompted Gemini for structured JSON and tuned token usage to cut response time.</li></ul>
+      <div class="tags mono"><span>Python</span><span>Streamlit</span><span>Gemini API</span><span>pdfplumber</span><span>Tesseract OCR</span><span>Docker</span><span>Render</span></div>
+      <div class="links"><a href="https://airesume-47n0.onrender.com/" target="_blank" rel="noopener">Live demo ↗</a><a href="https://github.com/gourangasati/airesume" target="_blank" rel="noopener">Code on GitHub ↗</a><a href="https://github.com/gourangasati/airesume#readme" target="_blank" rel="noopener">README ↗</a></div>
+    </article>
+    <article class="project glass reveal" data-flow="shop">
+      <div class="p-top"><h3>Flash-Sale E-Commerce Backend</h3><span class="pill mono">Backend · Event-driven</span></div>
+      <p class="sub">Decoupled async checkout that survives traffic spikes</p>
+      <div class="device" tabindex="0" role="button" aria-label="Run Flash-Sale E-Commerce Backend demo preview">
+        <div class="dev-bar"><i></i><i></i><i></i><span class="url mono">localhost:8000/checkout</span><b class="led" title="status"></b></div>
+        <div class="dev-screen"><img class="shot" src="assets/demos/flash-sale.jpg" data-still="assets/demos/flash-sale.jpg" data-gif="assets/demos/flash-sale.gif" alt="Demo preview of Flash-Sale E-Commerce Backend" loading="lazy" width="640" height="360"><span class="runtag mono">▶ hover to run</span></div>
+        <figcaption class="mono">AI-generated illustrative preview</figcaption>
+      </div>
+      <dl class="pr"><dt class="mono">Problem</dt><dd>Flash sales cause bursts of concurrent checkouts that slow the API and risk overselling stock.</dd><dt class="mono">My role</dt><dd>Designed the async checkout pipeline, the locking strategy and the load tests.</dd></dl>
+      <ul><li>Moved checkout onto <b>SQS + PostgreSQL</b>, lowering API latency and sustaining high throughput in load tests.</li><li>Used Redis locking and caching to prevent race conditions under concurrent requests.</li></ul>
+      <div class="tags mono"><span>Python</span><span>FastAPI</span><span>Redis</span><span>PostgreSQL</span><span>Amazon SQS</span><span>AWS</span><span>Docker</span></div>
+      <div class="links"><a href="https://github.com/gourangasati" target="_blank" rel="noopener">Code on GitHub ↗</a><a href="#contact">Ask for details ↗</a></div>
+    </article>
+    <article class="project glass reveal" data-flow="heritage">
+      <div class="p-top"><h3>Heritage Site Detection</h3><span class="pill mono">Computer vision · Deep learning</span></div>
+      <p class="sub">Image classifier that recognises Indian monuments</p>
+      <dl class="pr"><dt class="mono">Problem</dt><dd>Visitors and students often can't tell which heritage site a photo shows, and sorting monument photos by hand doesn't scale.</dd><dt class="mono">My role</dt><dd>Collected and organised the image dataset, trained the classification model and evaluated it on a held-out test split.</dd></dl>
+      <ul><li>Trained on <b>~20 Indian heritage sites with ~1,000 images each</b>, including the Taj Mahal, Qutub Minar, Hawa Mahal, Charminar and Konark Sun Temple.</li><li>Dataset organised into separate train and test folders per monument so accuracy is measured on images the model has not seen.</li></ul>
+      <div class="tags mono"><span>Python</span><span>Deep Learning</span><span>Computer Vision</span><span>Image Classification</span></div>
+      <div class="links"><a href="https://github.com/gourangasati/Heritage_site_detection" target="_blank" rel="noopener">Code on GitHub ↗</a><a href="#contact">Ask for details ↗</a></div>
+    </article>
+    <article class="project glass reveal" data-flow="receipt">
+      <div class="p-top"><h3>Receipt Printing Web App</h3><span class="pill mono">Full-stack · Django</span></div>
+      <p class="sub">Create, search and manage receipts with a login</p>
+      <dl class="pr"><dt class="mono">Problem</dt><dd>Small shops write receipts by hand, which is slow and makes totals and past records hard to check.</dd><dt class="mono">My role</dt><dd>Built the whole app: models, views, templates and user authentication.</dd></dl>
+      <ul><li>Full <b>create, read, update and delete</b> flow for receipt items, with price × quantity totals calculated on the server.</li><li>Search by item name and a running total of the results; pages are protected with <b>login-required</b> access and a login page.</li></ul>
+      <div class="tags mono"><span>Python</span><span>Django</span><span>SQLite</span><span>HTML</span><span>CSS</span></div>
+      <div class="links"><a href="https://github.com/gourangasati/recipt_printing" target="_blank" rel="noopener">Code on GitHub ↗</a><a href="#contact">Ask for details ↗</a></div>
+    </article>
+  </div>
+  <div class="show-all reveal"><button type="button" class="btn ghost magnetic" id="showAll" aria-expanded="false" aria-controls="projectsGrid"></button></div>
+  <p class="mono note reveal">Engineering habits: pytest suites, end-to-end verification scripts, health/readiness endpoints, structured logging.</p>
+</section>
+
+<section id="design" class="section" data-deco="design">
+  <p class="mono tag reveal">design</p>
+  <h2 class="reveal">Beyond code: <span class="grad">graphic design</span></h2>
+  <p class="lead reveal">I like making things look as good as they work. Hover the stack to fan it out, click a poster to zoom in.</p>
+  <div class="fan reveal" id="fan">
+    <button class="poster" data-i="0" style="--r:-9deg;--x:-38%"><img src="assets/design/brunch.jpg" alt="Bottomless Brunch event poster" loading="lazy"></button>
+    <button class="poster" data-i="1" style="--r:0deg;--x:0%"><img src="assets/design/pizza.jpg" alt="Special Pizza food advertisement" loading="lazy"></button>
+    <button class="poster" data-i="2" style="--r:9deg;--x:38%"><img src="assets/design/wraps.jpg" alt="Beeswax Wraps product poster" loading="lazy"></button>
+  </div>
+  <div class="design-notes">
+    <div class="glass reveal"><b>Bottomless Brunch</b><small class="mono">Event poster</small><p>Bold type hierarchy and a warm, high-contrast palette to put date, price and call to action first.</p></div>
+    <div class="glass reveal"><b>Special Pizza</b><small class="mono">Food advertisement</small><p>Saturated orange gradient, a hero product shot and a clear "Order now" focal point.</p></div>
+    <div class="glass reveal"><b>Beeswax Wraps</b><small class="mono">Product infographic</small><p>Flat illustration and size labels that explain the product range at a glance.</p></div>
+  </div>
+</section>
+
+<section id="placements" class="section">
+  <p class="mono tag reveal">placements</p>
+  <h2 class="reveal">Interview <span class="grad">experiences</span></h2>
+  <p class="lead reveal">What the hiring process actually looked like, shared for juniors preparing for campus drives.</p>
+  <div class="place-grid">
+    <article class="glass exp reveal">
+      <div class="exp-head"><div><h3>Infosys · HackWithInfy</h3><p class="mono">3 rounds · 1 of 13 selected from my college</p></div><span class="mono pill ok">✓ Selected</span></div>
+      <ol class="rounds">
+        <li><b>Round 1: Online assessment.</b> 3 coding questions on <b>DP, graphs and segment trees</b>.</li>
+        <li><b>Round 2: Offline coding, 3 hours.</b> 4 questions from easy to hard-complex. I fully solved 2 (<b>prefix sum, DP, graphs</b>). The last mixed two or more topics.</li>
+        <li><b>Round 3: Interview.</b> Resume and project questions, a basic SQL query to find names starting with "A", and a coding question: reverse each word in a sentence.</li>
+      </ol>
+      <pre class="mono code">SELECT name FROM employees WHERE name LIKE 'A%';
+
+def reverse_words(s):
+    return " ".join(w[::-1] for w in s.split())</pre>
+      <p class="tip"><b>Takeaway:</b> secure the easy and medium questions completely before spending time on the hard one.</p>
+    </article>
+    <article class="glass exp reveal">
+      <div class="exp-head"><div><h3>TCS Prime · On-campus</h3><p class="mono">2 rounds</p></div><span class="mono pill no">Not selected</span></div>
+      <ol class="rounds">
+        <li><b>Round 1: Offline assessment.</b> Aptitude questions of all types, plus <b>2 coding questions</b> in separate sections.</li>
+        <li><b>Round 2: Interview.</b> I cleared the assessment and was shortlisted for the interview.</li>
+      </ol>
+      <p class="tip">I did not get the offer. Getting there was still useful: the same preparation (DSA, resume depth, SQL basics) carried straight into the Infosys process.</p>
+      <p class="tip"><b>Takeaway:</b> one rejection doesn't mean wasted prep. Know every line of your resume and keep revising fundamentals.</p>
+    </article>
+  </div>
+</section>
+
+<section id="certificates" class="section">
+  <p class="mono tag reveal">certificates</p>
+  <h2 class="reveal">Always <span class="grad">learning</span></h2>
+  <div class="certs" id="certs"></div>
+</section>
+
+<section id="play" class="section">
+  <p class="mono tag reveal">play</p>
+  <h2 class="reveal">Take a <span class="grad">break</span></h2>
+  <div class="glass play reveal">
+    <p>Catch the packets, dodge the bugs. Use your mouse or finger to move the server.</p>
+    <canvas id="game" width="640" height="320"></canvas>
+    <div class="mono game-hud"><span>Score: <b id="score">0</b></span><span>Best: <b id="best">0</b></span><button class="btn small" id="gameBtn">Start</button></div>
+  </div>
+</section>
+
+<section id="contact" class="section" data-deco="contact">
+  <p class="mono tag reveal">contact</p>
+  <h2 class="reveal">Let's <span class="grad">build</span> something.</h2>
+  <div class="contact-grid">
+    <form id="contactForm" class="glass reveal">
+      <label>Name<input name="name" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Message<textarea name="msg" rows="5" required></textarea></label>
+      <button class="btn magnetic" type="submit">Send message →</button>
+      <small class="mono">Opens your email app with the message pre-filled.</small>
+    </form>
+    <div class="glass reveal contact-info">
+      <a class="mono lnk" data-logo="gmail" href="mailto:gourangasati0@gmail.com">gourangasati0@gmail.com</a>
+      <a class="mono lnk" data-logo="linkedin" href="https://linkedin.com/in/gourangasati" target="_blank" rel="noopener">linkedin.com/in/gourangasati ↗</a>
+      <a class="mono lnk" data-logo="github" href="https://github.com/gourangasati" target="_blank" rel="noopener">github.com/gourangasati ↗</a>
+      <p class="mono">Bhopal, India</p>
+      <a class="btn ghost magnetic" href="assets/Gourang_Asati_Resume.pdf" target="_blank">View resume</a>
+      <button class="btn ghost magnetic" id="copyMail">Copy email</button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><p class="mono">© <span id="yr"></span> Gourang Asati · Built with HTML, CSS & JS · Try the Konami code ↑↑↓↓←→←→BA</p></footer>
+
+<div id="lightbox" class="lightbox hidden"><button class="icon-btn" id="lbClose" aria-label="Close">✕</button><button class="lb-nav prev hidden" id="lbPrev" aria-label="Previous">‹</button><img alt="Preview"><button class="lb-nav next hidden" id="lbNext" aria-label="Next">›</button><p class="mono" id="lbCap"></p></div>
+
+<!-- Case study modal -->
+<div id="case" class="case hidden" role="dialog" aria-modal="true" aria-label="Project case study">
+  <div class="case-bg" id="caseBg"></div>
+  <div class="case-card" id="caseCard"><div class="case-in" id="caseIn"></div></div>
+</div>
+
+<!-- Glitch easter egg -->
+<div id="glitch" class="glitch-ov hidden" role="dialog" aria-modal="true" aria-label="You found a glitch">
+  <div class="g-scan"></div><div class="g-noise"></div>
+  <div class="g-box">
+    <button class="g-x icon-btn" id="gClose" aria-label="Close">✕</button>
+    <p class="g-tag mono">ERROR 0x404 · reality.exe has stopped responding</p>
+    <h2 class="g-title" data-text="OOPS! YOU FOUND A GLITCH 🐞">OOPS! YOU FOUND A GLITCH 🐞</h2>
+    <p class="g-sub mono" id="gSub"></p>
+    <div class="g-grid" id="gGrid"></div>
+    <div class="g-cta">
+      <a class="btn small" href="#projects" id="gProj">See projects</a>
+      <a class="btn small ghost" href="assets/Gourang_Asati_Resume.pdf" target="_blank" rel="noopener">Resume ↓</a>
+      <button class="btn small ghost" id="gBack">Back to the site</button>
+    </div>
+  </div>
+</div>
+
+<!-- Chatbot -->
+<button id="chatToggle" class="chat-toggle" aria-label="Ask about me">💬</button>
+<div id="chat" class="chat hidden glass">
+  <div class="chat-head"><b>Ask Gourang's bot</b><button id="chatClose" class="icon-btn">✕</button></div>
+  <div id="chatLog" class="chat-log"></div>
+  <div class="chat-quick" id="chatQuick"></div>
+  <form id="chatForm"><input id="chatInput" placeholder="Ask about skills, projects…" autocomplete="off"><button>→</button></form>
+</div>
+
+<script src="assets/logos.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

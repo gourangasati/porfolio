@@ -1,0 +1,21 @@
+Hero Section: Name, target role, 1-line intro, and buttons for Projects and Resume.
+
+3–5 Best Projects: Highlight your capstone and real-world work. Include the problem, your role, tools used, Live Demo, and Code/Case Study links.
+
+Experience: Internships, freelance, or leadership roles with 2–3 achievement-focused bullets each.
+
+Skills: Grouped by category (avoid percentage bars).
+
+About Me: Brief bio, degree/graduation year, and a clean photo.
+
+Resume: 1-click PDF download right in the navigation bar.
+
+Contact: Clickable email + LinkedIn, GitHub, or other relevant profiles.
+
+Essentials: Mobile-friendly, fast-loading, and zero broken links.
+
+certificates - "G:\researchsih\certificates"
+
+GitHub airesume- https://github.com/gourangasati/airesume
+GitHub autonomous respondewr - https://github.com/gourangasati/majorproject
+
