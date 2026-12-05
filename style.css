@@ -636,6 +636,19 @@ html.no-motion .nav-pill{transition:none}
 #palList li.none{cursor:default;color:var(--mut)}
 .pal-foot{display:flex;gap:1.2rem;padding:.6rem .4rem 0;margin-top:.4rem;border-top:1px solid var(--bd);color:var(--mut);font-size:.72rem}
 
+/* ---- phones in "Desktop site" mode (touch screen, ~980px wide layout) ---- */
+@media(pointer:coarse) and (min-width:861px) and (max-width:1300px){
+  html{font-size:170%}
+  .hero{grid-template-columns:1fr;min-height:auto;align-content:start;align-items:start;padding-top:6rem;gap:2rem}
+  .hero-photo{order:-1}
+  .term{width:100%}
+  .term-body{height:min(520px,60vh);font-size:.95rem;line-height:1.7}
+  .about-wrap,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .about-right .stats{grid-template-columns:1fr 1fr}
+  .section{padding:5rem 5vw;max-width:none}
+  .replay,.scroll-hint{display:none}
+}
+
 /* ---- mobile terminal: roomier and readable ---- */
 @media(max-width:860px){
   .term{width:100%;margin-top:.6rem;border-radius:16px}
