@@ -636,6 +636,17 @@ html.no-motion .nav-pill{transition:none}
 #palList li.none{cursor:default;color:var(--mut)}
 .pal-foot{display:flex;gap:1.2rem;padding:.6rem .4rem 0;margin-top:.4rem;border-top:1px solid var(--bd);color:var(--mut);font-size:.72rem}
 
+/* ---- mobile terminal: roomier and readable ---- */
+@media(max-width:860px){
+  .term{width:100%;margin-top:.6rem;border-radius:16px}
+  .term-bar{padding:.7rem 1rem}
+  .term-bar span{font-size:.78rem}
+  .term-body{height:min(380px,58vh);min-height:300px;padding:1.1rem 1.1rem 1.3rem;font-size:.9rem;line-height:1.7;overflow-wrap:anywhere;-webkit-overflow-scrolling:touch}
+  .term-in{padding:.5rem 1.1rem;align-items:center}
+  .term-in input{font-size:16px;min-height:44px}
+}
+@media(max-width:380px){.term-body{font-size:.84rem;padding:1rem}}
+
 /* ---- alignment ---- */
 .nav-actions{gap:.5rem}
 .nav .btn.small{line-height:1.2}
