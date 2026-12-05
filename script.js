@@ -406,9 +406,24 @@ $$('.poster').forEach(p => p.onclick = () => showLb(designs, +p.dataset.i));
 $('#fan').addEventListener('touchstart', () => $('#fan').classList.add('open'), { passive: true });
 
 /* ---------- contact ---------- */
-$('#contactForm').addEventListener('submit', e => {
-  e.preventDefault(); const d = new FormData(e.target);
-  location.href = `mailto:gourangasati0@gmail.com?subject=${encodeURIComponent('Portfolio message from ' + d.get('name'))}&body=${encodeURIComponent(d.get('msg') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')')}`;
+const WEB3FORMS_KEY = '583ef1cb-e88c-413f-93c2-a25300459898'; // free key from web3forms.com, sent to your email
+$('#contactForm').addEventListener('submit', async e => {
+  e.preventDefault(); const form = e.target, d = new FormData(form), btn = $('button[type=submit]', form), note = $('small', form), label = btn.textContent;
+  const fallback = () => { location.href = `mailto:gourangasati0@gmail.com?subject=${encodeURIComponent('Portfolio message from ' + d.get('name'))}&body=${encodeURIComponent(d.get('msg') + '\n\n— ' + d.get('name') + ' (' + d.get('email') + ')')}`; };
+  if (d.get('botcheck')) return;
+  const KEY = 'msgLog', DAY = 864e5; let log = []; try { log = JSON.parse(localStorage.getItem(KEY) || '[]').filter(t => Date.now() - t < DAY); } catch (e) {}
+  if (log.length >= 2) { const hrs = Math.ceil((DAY - (Date.now() - log[0])) / 36e5); note.textContent = `You've reached the limit of 2 messages per day. Please try again in about ${hrs} hour${hrs > 1 ? 's' : ''}, or email me directly.`; return; }
+  if (WEB3FORMS_KEY.startsWith('PASTE')) return fallback();
+  btn.disabled = true; btn.textContent = 'Sending…';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ access_key: WEB3FORMS_KEY, subject: 'Portfolio message from ' + d.get('name'), from_name: 'Portfolio website', name: d.get('name'), email: d.get('email'), message: d.get('msg') }) });
+    const j = await r.json();
+    if (!r.ok || !j.success) throw new Error(j.message || 'failed');
+    log.push(Date.now()); try { localStorage.setItem(KEY, JSON.stringify(log)); } catch (e) {}
+    form.reset(); btn.textContent = 'Sent ✓'; note.textContent = 'Thanks! Your message is in my inbox and I will reply soon.';
+  } catch (err) {
+    btn.textContent = label; note.textContent = 'Could not send right now. Opening your email app instead…'; setTimeout(fallback, 900);
+  } finally { btn.disabled = false; setTimeout(() => { btn.textContent = label; }, 3500); }
 });
 $('#copyMail').onclick = e => { navigator.clipboard?.writeText('gourangasati0@gmail.com'); e.target.textContent = 'Copied ✓'; setTimeout(() => e.target.textContent = 'Copy email', 1600); };
 
